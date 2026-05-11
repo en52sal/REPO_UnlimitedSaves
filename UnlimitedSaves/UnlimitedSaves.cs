@@ -8,6 +8,7 @@ namespace UnlimitedSaves;
 [BepInPlugin("endersaltz.UnlimitedSaves", "UnlimitedSaves", "1.0")]
 public class UnlimitedSaves : BaseUnityPlugin
 {
+    internal static bool AllowManualDelete { get; set; } = false;
     internal static UnlimitedSaves Instance { get; private set; } = null!;
     internal new static ManualLogSource Logger => Instance._logger;
     private ManualLogSource _logger => base.Logger;
@@ -21,7 +22,7 @@ public class UnlimitedSaves : BaseUnityPlugin
         this.gameObject.transform.parent = null;
         this.gameObject.hideFlags = HideFlags.HideAndDontSave;
 
-        Harmony.CreateAndPatchAll(typeof(RemoveSaves));
+        Harmony.CreateAndPatchAll(typeof(RemoveSaves).Assembly);
 
         Logger.LogInfo($"{Info.Metadata.GUID} v{Info.Metadata.Version} has loaded!");
     }

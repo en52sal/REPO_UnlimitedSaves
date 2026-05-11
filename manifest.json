@@ -1,7 +1,7 @@
 {
   "name": "UnlimitedSaves",
-  "version_number": "1.1.2",
-  "description": "Removes the savefile limit, allowing unlimited saves.",
+  "version_number": "1.1.3",
+  "description": "Removes the savefile limit, allowing unlimited saves. Also prevents automatic save deletions unless they are deleted manually.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2100"
   ],
